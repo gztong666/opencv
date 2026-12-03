@@ -296,7 +296,9 @@ class Builder:
         # Obj-C generation target
         return 'ios'
 
-    def makeCMakeCmd(self, arch, target, dir, cmakeargs = []):
+    def makeCMakeCmd(self, arch, target, dir, cmakeargs=None):
+        if cmakeargs is None:
+            cmakeargs = []
         toolchain = self.getToolchain(arch, target)
         cmakecmd = self.getCMakeArgs(arch, target) + \
             (["-DCMAKE_TOOLCHAIN_FILE=%s" % toolchain] if toolchain is not None else [])
@@ -334,7 +336,9 @@ class Builder:
         cmakecmd.extend(cmakeargs)
         return cmakecmd
 
-    def buildOne(self, arch, target, builddir, cmakeargs = []):
+    def buildOne(self, arch, target, builddir, cmakeargs=None):
+        if cmakeargs is None:
+            cmakeargs = []
         # Run cmake
         #toolchain = self.getToolchain(arch, target)
         #cmakecmd = self.getCMakeArgs(arch, target) + \

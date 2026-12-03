@@ -62,9 +62,9 @@ void MatShape::clear()
 
 void MatShape::resize(size_t newSize, int value)
 {
-    CV_Assert(newSize < (size_t)MAX_DIMS);
+    CV_Assert(newSize < static_cast<size_t>(MAX_DIMS));
     int old_dims = std::max(dims, 0);
-    dims = (int)newSize;
+    dims = static_cast<int>(newSize);
     for (int i = old_dims; i < dims; i++)
         p[i] = value;
 }

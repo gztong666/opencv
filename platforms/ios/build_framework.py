@@ -80,10 +80,13 @@ class Builder:
         self.build_docs = False
 
     def checkCMakeVersion(self):
+        cmake_version = get_cmake_version()
         if get_xcode_version() >= (12, 2):
-            assert get_cmake_version() >= (3, 19), "CMake 3.19 or later is required when building with Xcode 12.2 or greater. Current version is {}".format(get_cmake_version())
+            if cmake_version < (3, 19):
+                raise RuntimeError("CMake 3.19 or later is required when building with Xcode 12.2 or greater. Current version is {}".format(cmake_version))
         else:
-            assert get_cmake_version() >= (3, 17), "CMake 3.17 or later is required. Current version is {}".format(get_cmake_version())
+            if cmake_version < (3, 17):
+                raise RuntimeError("CMake 3.17 or later is required. Current version is {}".format(cmake_version))
 
     def getBuildDir(self, parent, target):
 

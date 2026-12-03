@@ -1,5 +1,6 @@
 #!/bin/bash
 # This file contains documentation snippets for Linux installation tutorial
+set -e
 if [ "$1" = "--check" ] ; then
 sudo()
 {

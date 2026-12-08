@@ -10,14 +10,20 @@ from cv_build_utils import execute, print_error, print_header, get_xcode_version
 if __name__ == "__main__":
 
     # Check for dependencies
-    assert sys.version_info >= (3, 6), "Python 3.6 or later is required! Current version is {}".format(sys.version_info)
+    if sys.version_info < (3, 6):
+        raise RuntimeError("Python 3.6 or later is required! Current version is {}".format(sys.version_info))
     # Need CMake 3.18.5/3.19 or later for a Silicon-related fix to building for the iOS Simulator.
     # See https://gitlab.kitware.com/cmake/cmake/-/issues/21425 for context.
-    assert get_cmake_version() >= (3, 18, 5), "CMake 3.18.5 or later is required. Current version is {}".format(get_cmake_version())
+    cmake_version = get_cmake_version()
+    if cmake_version < (3, 18, 5):
+        raise RuntimeError("CMake 3.18.5 or later is required. Current version is {}".format(cmake_version))
     # Need Xcode 12.2 for Apple Silicon support
-    assert get_xcode_version() >= (12, 2), \
-        "Xcode 12.2 command line tools or later are required! Current version is {}. ".format(get_xcode_version()) + \
-        "Run xcode-select to switch if you have multiple Xcode installs."
+    xcode_version = get_xcode_version()
+    if xcode_version < (12, 2):
+        raise RuntimeError(
+            "Xcode 12.2 command line tools or later are required! Current version is {}. ".format(xcode_version)
+            + "Run xcode-select to switch if you have multiple Xcode installs."
+        )
 
     # Parse arguments
     description = """
